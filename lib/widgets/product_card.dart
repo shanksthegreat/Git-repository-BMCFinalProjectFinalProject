@@ -4,6 +4,7 @@ class ProductCard extends StatelessWidget {
   final String productName;
   final double price;
   final String imageUrl;
+  final int stock;       // New property for stock quantity
   final VoidCallback onTap;
 
   const ProductCard({
@@ -11,19 +12,20 @@ class ProductCard extends StatelessWidget {
     required this.productName,
     required this.price,
     required this.imageUrl,
+    required this.stock,   // require stock
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Card(
-        elevation: 3,
+    return Card(
+      child: InkWell(
+        onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
+              flex: 3,
               child: Image.network(
                 imageUrl,
                 fit: BoxFit.cover,
@@ -32,19 +34,49 @@ class ProductCard extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 },
                 errorBuilder: (context, error, stackTrace) {
-                  return const Center(child: Icon(Icons.broken_image, size: 40, color: Colors.grey));
+                  return const Center(
+                    child: Icon(Icons.broken_image, size: 40, color: Colors.grey),
+                  );
                 },
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(productName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  const SizedBox(height: 4),
-                  Text('₱${price.toStringAsFixed(2)}', style: TextStyle(fontSize: 14, color: Colors.grey[700])),
-                ],
+            Expanded(
+              flex: 2,
+              child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      productName,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const Spacer(),
+                    Text(
+                      '₱${price.toStringAsFixed(2)}',
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey[800],
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Stock: $stock',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: stock > 0 ? Colors.green : Colors.red,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

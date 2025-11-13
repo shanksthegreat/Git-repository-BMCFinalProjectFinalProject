@@ -1,5 +1,5 @@
-import 'package:ecommerce_app/screens/signup_screen.dart';
-import 'package:ecommerce_app/screens/home_screen.dart';
+import 'package:my_app/screens/signup_screen.dart';
+import 'package:my_app/screens/home_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
